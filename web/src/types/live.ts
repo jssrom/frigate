@@ -1,4 +1,6 @@
 export type LivePlayerMode = "webrtc" | "mse" | "jsmpeg" | "debug";
+export const CAMERA_NAME_POSITIONS = ["tl", "tr", "bl", "br"] as const;
+export type CameraNamePosition = (typeof CAMERA_NAME_POSITIONS)[number];
 export type VideoResolutionType = {
   width: number;
   height: number;

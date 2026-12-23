@@ -172,6 +172,10 @@
         "label": "Always Show Camera Names",
         "desc": "Always show the camera names in a chip in the multi-camera live view dashboard."
       },
+      "cameraNamePosition": {
+        "label": "Camera Name Position",
+        "desc": "The corner of each camera where its name is shown on the live view dashboard. Default: Top right."
+      },
       "naturalAspectLayout": {
         "label": "Use Natural Aspect Ratios",
         "desc": "On camera group live view dashboards, size each tile to its camera's own natural aspect ratio. When disabled, cameras are snapped to a standard wide, landscape, or tall tile shape.",

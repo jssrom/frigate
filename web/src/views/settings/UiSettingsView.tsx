@@ -45,6 +45,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
+import { CAMERA_NAME_POSITIONS, CameraNamePosition } from "@/types/live";
 import ImportUiSettingsDialog from "@/components/overlay/dialog/ImportUiSettingsDialog";
 import {
   applyImportPayload,
@@ -335,6 +336,8 @@ export default function UiSettingsView() {
     "displayCameraNames",
     false,
   );
+  const [cameraNamePosition, setCameraNamePosition] =
+    useUserPersistence<CameraNamePosition>("cameraNamePosition", "tr");
   const [naturalAspect, setNaturalAspect] = useUserPersistence(
     "naturalAspectLayout",
     false,
@@ -407,6 +410,14 @@ export default function UiSettingsView() {
     setNaturalAspect,
   ]);
 
+  // literal keys: a template key would be invisible to npm run i18n:extract
+  const cameraNamePositionLabels: Record<CameraNamePosition, string> = {
+    tl: t("timestampPosition.tl"),
+    tr: t("timestampPosition.tr"),
+    bl: t("timestampPosition.bl"),
+    br: t("timestampPosition.br"),
+  };
+
   const liveDashboardSwitchRows = [
     {
       id: "auto-live",
@@ -455,6 +466,40 @@ export default function UiSettingsView() {
               {liveDashboardSwitchRows.map((row) => (
                 <SwitchSettingRow key={row.id} {...row} />
               ))}
+
+              <ValueSettingRow
+                id="camera-name-position"
+                label={t("general.liveDashboard.cameraNamePosition.label")}
+                description={t("general.liveDashboard.cameraNamePosition.desc")}
+                control={
+                  <Select
+                    value={cameraNamePosition}
+                    onValueChange={(value) =>
+                      setCameraNamePosition(value as CameraNamePosition)
+                    }
+                  >
+                    <SelectTrigger
+                      id="camera-name-position"
+                      className="w-full md:w-36"
+                    >
+                      {cameraNamePositionLabels[cameraNamePosition ?? "tr"]}
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {CAMERA_NAME_POSITIONS.map((position) => (
+                          <SelectItem
+                            key={position}
+                            className="cursor-pointer"
+                            value={position}
+                          >
+                            {cameraNamePositionLabels[position]}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                }
+              />
 
               <ValueSettingRow
                 id="live-fallback-timeout"

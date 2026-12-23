@@ -27,6 +27,7 @@ import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
 import {
   AudioState,
+  CameraNamePosition,
   LivePlayerError,
   LivePlayerMode,
   LiveStreamMetadata,
@@ -205,6 +206,10 @@ export default function DraggableGridLayout({
 
   const [globalAutoLive] = useUserPersistence("autoLiveView", true);
   const [displayCameraNames] = useUserPersistence("displayCameraNames", false);
+  const [cameraNamePosition] = useUserPersistence<CameraNamePosition>(
+    "cameraNamePosition",
+    "tr",
+  );
 
   const { allGroupsStreamingSettings, setAllGroupsStreamingSettings } =
     useStreamingSettings();
@@ -829,6 +834,7 @@ export default function DraggableGridLayout({
                     autoLive={autoLive ?? globalAutoLive}
                     showStillWithoutActivity={showStillWithoutActivity ?? true}
                     alwaysShowCameraName={displayCameraNames}
+                    cameraNamePosition={cameraNamePosition}
                     useWebGL={useWebGL}
                     cameraRef={cameraRef}
                     className={cn(

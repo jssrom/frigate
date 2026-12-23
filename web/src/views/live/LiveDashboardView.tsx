@@ -42,6 +42,7 @@ import { LuLayoutDashboard } from "react-icons/lu";
 import { cn } from "@/lib/utils";
 import {
   AudioState,
+  CameraNamePosition,
   LivePlayerError,
   LivePlayerMode,
   StatsState,
@@ -226,6 +227,10 @@ export default function LiveDashboardView({
 
   const [globalAutoLive] = useUserPersistence("autoLiveView", true);
   const [displayCameraNames] = useUserPersistence("displayCameraNames", false);
+  const [cameraNamePosition] = useUserPersistence<CameraNamePosition>(
+    "cameraNamePosition",
+    "tr",
+  );
 
   const { allGroupsStreamingSettings, setAllGroupsStreamingSettings } =
     useStreamingSettings();
@@ -619,6 +624,7 @@ export default function LiveDashboardView({
                           showStillWithoutActivity ?? true
                         }
                         alwaysShowCameraName={displayCameraNames}
+                        cameraNamePosition={cameraNamePosition}
                         useWebGL={useWebGL}
                         playInBackground={false}
                         showStats={statsStates[camera.name]}

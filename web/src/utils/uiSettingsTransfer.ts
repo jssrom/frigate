@@ -1,6 +1,7 @@
 import { get as getData, set as setData } from "idb-keyval";
 import { z } from "zod";
 import { getUserNamespacedKey } from "@/hooks/use-user-persistence";
+import { CAMERA_NAME_POSITIONS } from "@/types/live";
 
 export const UI_SETTINGS_FILE_TYPE = "frigate-ui-settings";
 export const UI_SETTINGS_FILE_VERSION = 1;
@@ -53,6 +54,12 @@ export const TRANSFER_KEYS: TransferKey[] = [
     section: "preferences",
     namespaced: true,
     schema: z.boolean(),
+  },
+  {
+    key: "cameraNamePosition",
+    section: "preferences",
+    namespaced: true,
+    schema: z.enum(CAMERA_NAME_POSITIONS),
   },
   {
     key: "naturalAspectLayout",

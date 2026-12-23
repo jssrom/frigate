@@ -735,4 +735,23 @@ test.describe("UI settings import/export @medium", () => {
     ).toBeVisible();
     expect(await readIdb(frigateApp.page, OUTDOOR_LAYOUT_KEY)).toBeNull();
   });
+
+  test("imports a camera name position", async ({ frigateApp }) => {
+    await frigateApp.goto("/settings?page=uiSettings");
+
+    await chooseImportFile(
+      frigateApp.page,
+      importPayload({
+        sections: {
+          layouts: {},
+          streaming: {},
+          preferences: { cameraNamePosition: "bl" },
+        },
+      }),
+    );
+    await confirmImport(frigateApp.page);
+    expect(await readIdb(frigateApp.page, "cameraNamePosition:admin")).toBe(
+      "bl",
+    );
+  });
 });

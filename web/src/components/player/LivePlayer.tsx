@@ -10,6 +10,7 @@ import { MdCircle } from "react-icons/md";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { useCameraActivity } from "@/hooks/use-camera-activity";
 import {
+  CameraNamePosition,
   LiveHealthSample,
   LivePlayerError,
   TwoWayTalkError,
@@ -40,6 +41,7 @@ type LivePlayerProps = {
   preferredLiveMode: LivePlayerMode;
   showStillWithoutActivity?: boolean;
   alwaysShowCameraName?: boolean;
+  cameraNamePosition?: CameraNamePosition;
   useWebGL: boolean;
   windowVisible?: boolean;
   playAudio?: boolean;
@@ -69,6 +71,7 @@ export default function LivePlayer({
   preferredLiveMode,
   showStillWithoutActivity = true,
   alwaysShowCameraName = false,
+  cameraNamePosition = "tr",
   useWebGL = false,
   windowVisible = true,
   playAudio = false,
@@ -387,6 +390,17 @@ export default function LivePlayer({
     );
   }
 
+  const showCameraName =
+    alwaysShowCameraName ||
+    (offline && showStillWithoutActivity) ||
+    !cameraEnabled;
+
+  const cameraNameChip = (
+    <Chip className="z-0 flex items-start justify-between space-x-1 bg-gray-500 bg-gradient-to-br from-gray-400 to-gray-500 text-xs capitalize">
+      {cameraName}
+    </Chip>
+  );
+
   return (
     <div
       ref={(node) => {
@@ -445,7 +459,13 @@ export default function LivePlayer({
 
       {((showStillWithoutActivity && !liveReady) || liveReady) &&
         objects.length > 0 && (
-          <div className="absolute left-0 top-2 z-40">
+          <div
+            className={cn(
+              "absolute left-0 z-40",
+              // leave room for the camera name when it shares this corner
+              showCameraName && cameraNamePosition == "tl" ? "top-9" : "top-2",
+            )}
+          >
             <Tooltip>
               <div className="flex">
                 <TooltipTrigger asChild>
@@ -572,16 +592,20 @@ export default function LivePlayer({
         </div>
       )}
 
+      {showCameraName && cameraNamePosition != "tr" && (
+        <div
+          className={cn(
+            "absolute flex items-center",
+            cameraNamePosition == "tl" && "left-3 top-2",
+            cameraNamePosition == "bl" && "bottom-2 left-3",
+            cameraNamePosition == "br" && "bottom-2 right-2",
+          )}
+        >
+          {cameraNameChip}
+        </div>
+      )}
       <div className="absolute right-2 top-2 flex items-center gap-3">
-        {(alwaysShowCameraName ||
-          (offline && showStillWithoutActivity) ||
-          !cameraEnabled) && (
-          <Chip
-            className={`z-0 flex items-start justify-between space-x-1 bg-gray-500 bg-gradient-to-br from-gray-400 to-gray-500 text-xs capitalize`}
-          >
-            {cameraName}
-          </Chip>
-        )}
+        {showCameraName && cameraNamePosition == "tr" && cameraNameChip}
         {autoLive &&
           !offline &&
           activeMotion &&

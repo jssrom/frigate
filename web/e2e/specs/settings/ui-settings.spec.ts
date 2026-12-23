@@ -37,4 +37,35 @@ test.describe("Settings Page @high", () => {
     const count = await formElements.count();
     expect(count).toBeGreaterThanOrEqual(0);
   });
+
+  test("camera name position moves the name on the live dashboard", async ({
+    frigateApp,
+  }) => {
+    await frigateApp.goto("/settings?page=uiSettings");
+    const page = frigateApp.page;
+
+    // the row renders one switch per breakpoint and hides the other
+    await page
+      .locator("#camera-names:visible, #camera-names-desktop:visible")
+      .click();
+    const position = page.locator("#camera-name-position");
+    await expect(position).toHaveText("Top right");
+    await position.click();
+    await page.getByRole("option", { name: "Bottom left" }).click();
+    await expect(position).toHaveText("Bottom left");
+
+    await frigateApp.goto("/");
+    const card = page.locator("[data-camera='front_door']").first();
+    const name = card.getByText("Front Door", { exact: true });
+    await expect(name).toBeVisible({ timeout: 10_000 });
+
+    const cardBox = (await card.boundingBox())!;
+    const nameBox = (await name.boundingBox())!;
+    expect(nameBox.x + nameBox.width / 2).toBeLessThan(
+      cardBox.x + cardBox.width / 2,
+    );
+    expect(nameBox.y + nameBox.height / 2).toBeGreaterThan(
+      cardBox.y + cardBox.height / 2,
+    );
+  });
 });
